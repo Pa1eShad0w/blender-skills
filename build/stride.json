@@ -1,0 +1,115 @@
+{
+  "blender": "5.3.1",
+  "fps": 24,
+  "frames": 120,
+  "active": "Piper.Stride",
+  "assets": {
+    "stride": {
+      "ok": true,
+      "errors": [],
+      "counts": {
+        "meshes": 124,
+        "vertices": 15350,
+        "triangles": 30204,
+        "bones": 36,
+        "max_influences": 2,
+        "max_sum_error": 2.9802322387695312e-08,
+        "rigid_parts": 0
+      },
+      "atlas": {
+        "ok": true,
+        "errors": [],
+        "objects": 124,
+        "islands": 347,
+        "triangles": 30204,
+        "out_of_bounds": 0,
+        "degenerate": 0,
+        "flipped": 0,
+        "overlaps": [],
+        "coverage": 0.6402404146570447,
+        "texels_per_unit_median": 416.2675894807022,
+        "stretch_p95": 1.5885173749746995,
+        "stretch_max": 2.546808158993998
+      },
+      "actions": {
+        "Piper.Greeting": {
+          "ok": true,
+          "curves": 90,
+          "keys": 275,
+          "errors": [],
+          "frames": 73
+        },
+        "Piper.Quickstep": {
+          "ok": true,
+          "curves": 90,
+          "keys": 6474,
+          "errors": [],
+          "frames": 57
+        },
+        "Piper.Skip": {
+          "ok": true,
+          "curves": 90,
+          "keys": 7272,
+          "errors": [],
+          "frames": 64
+        },
+        "Piper.Stride": {
+          "ok": true,
+          "curves": 90,
+          "keys": 13656,
+          "errors": [],
+          "frames": 120
+        }
+      },
+      "skeleton": {
+        "ok": true,
+        "errors": [],
+        "bones": 36,
+        "deform": 33,
+        "controls": 3,
+        "constraints": 0,
+        "drivers": 4,
+        "max_ik_error": 0.0
+      },
+      "deformation": {
+        "ok": true,
+        "errors": [],
+        "failed": 0,
+        "samples": 1320,
+        "objects": 11,
+        "frames": 120,
+        "volume_ratio_min": 0.9465684697628775,
+        "volume_ratio_max": 1.021529060017597
+      },
+      "motion": {
+        "ok": true,
+        "contacts": {
+          ".L": {
+            "samples": 167,
+            "max_slip_m": 1.2833179425797425e-06,
+            "max_height_error_m": 3.476488075193629e-07
+          },
+          ".R": {
+            "samples": 165,
+            "max_slip_m": 1.553227207296004e-06,
+            "max_height_error_m": 3.1479967788072827e-07
+          }
+        },
+        "sampled_frames": 239,
+        "travel_m": 1.600000023841858,
+        "takeoff_clearance_m": 0.15600048005580902,
+        "penetration_m": 3.1479967788072827e-07,
+        "pairs_per_sample": 1039,
+        "intersections": 0,
+        "examples": [],
+        "camera_margin": 0.06115657091140747
+      },
+      "glb": {
+        "meshes": 124,
+        "skins": 1,
+        "animations": 1,
+        "materials": 20
+      }
+    }
+  }
+}

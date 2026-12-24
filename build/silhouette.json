@@ -1,0 +1,55 @@
+{
+  "sheet_size": [
+    3280,
+    2352
+  ],
+  "render_size": [
+    1600,
+    2208
+  ],
+  "roi": [
+    1750,
+    245,
+    3130,
+    2125
+  ],
+  "optical_center": [
+    2440,
+    1185
+  ],
+  "orthographic_span": 2000,
+  "background_rgb": [
+    [
+      233.0,
+      234.0,
+      219.0
+    ],
+    [
+      235.0,
+      235.0,
+      219.0
+    ]
+  ],
+  "results": [
+    {
+      "threshold": 20,
+      "reference_pixels": 902180,
+      "render_pixels": 958198,
+      "intersection_over_union": 0.8513158091143851
+    },
+    {
+      "threshold": 30,
+      "reference_pixels": 892666,
+      "render_pixels": 949135,
+      "intersection_over_union": 0.8468280659956401
+    },
+    {
+      "threshold": 40,
+      "reference_pixels": 883649,
+      "render_pixels": 936542,
+      "intersection_over_union": 0.8436776090618388
+    }
+  ],
+  "sheet_sha256": "d94cdc15fea70fb565ad7b01328c8c708a3832e47d9ca265eae93392f8249e58",
+  "render_sha256": "5553bff2c67cd50c40424d2d0d0a6613fb28c5f77b51de10d9b4d8288e87599b"
+}

@@ -1,0 +1,83 @@
+{
+  "blender": "5.3.1",
+  "reduction": {
+    "source": "Piper.Stride",
+    "action": "Piper.Stride.Edit",
+    "before": 13656,
+    "after": 8624,
+    "vector_tracks": 26,
+    "bezier_segments": 354,
+    "tolerances": {
+      "translation": 0.00025,
+      "angle": 0.0035,
+      "scale": 0.003
+    },
+    "precision": {
+      "spine": 5,
+      "chest": 5,
+      "hips": 5,
+      "head": 3,
+      "upper_arm.L": 4,
+      "forearm.L": 2,
+      "thigh.L": 4,
+      "shin.L": 3,
+      "upper_arm.R": 4,
+      "forearm.R": 2,
+      "thigh.R": 4,
+      "shin.R": 3
+    },
+    "max_sampled_error": {
+      "translation": 0.00023241994756321492,
+      "angle": 0.003344070166349411,
+      "scale": 0.002221868399468008
+    },
+    "seconds": 0.24085
+  },
+  "world": {
+    "vertex_samples": 3668650,
+    "frames": 239,
+    "worst_part": "feather0",
+    "worst_frame": 75.5,
+    "max_position_error_m": 0.0014526213554659129,
+    "rms_position_error_m": 0.00014641401967919757
+  },
+  "action": {
+    "ok": true,
+    "curves": 90,
+    "keys": 8624,
+    "errors": []
+  },
+  "motion": {
+    "ok": true,
+    "contacts": {
+      ".L": {
+        "samples": 167,
+        "max_slip_m": 1.2833179425797425e-06,
+        "max_height_error_m": 3.476488075193629e-07
+      },
+      ".R": {
+        "samples": 165,
+        "max_slip_m": 1.553227207296004e-06,
+        "max_height_error_m": 3.1479967788072827e-07
+      }
+    },
+    "sampled_frames": 239,
+    "travel_m": 1.600000023841858,
+    "takeoff_clearance_m": 0.1560010015964508,
+    "penetration_m": 3.1479967788072827e-07,
+    "pairs_per_sample": 1039,
+    "intersections": 0,
+    "examples": [],
+    "camera_margin": 0.06115332245826721
+  },
+  "deformation": {
+    "ok": true,
+    "errors": [],
+    "failed": 0,
+    "samples": 1320,
+    "objects": 11,
+    "frames": 120,
+    "volume_ratio_min": 0.9465684697628775,
+    "volume_ratio_max": 1.0215293129492677
+  }
+}

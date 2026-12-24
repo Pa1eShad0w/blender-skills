@@ -1,0 +1,476 @@
+{
+  "tests": {
+    "test_geometry.py": [
+      "geometry + UV tests passed in 0.985s",
+      "BENCH_GEOMETRY {\"version\": \"5.3.1\", \"triangles\": 48896, \"repeat\": 3, \"median_ms\": {\"build_including_uv\": 307.74, \"geometry_audit\": 52.52, \"uv_audit\": 169.04}}",
+      "BENCH_GEOMETRY {\"version\": \"5.3.1\", \"triangles\": 196096, \"repeat\": 3, \"median_ms\": {\"build_including_uv\": 1268.06, \"geometry_audit\": 252.83, \"uv_audit\": 715.05}}"
+    ],
+    "test_exchange.py": [
+      "PASS single-map preflight, active UV semantics and textured TEXCOORD_0",
+      "PASS material graphs, ORM/normal/emission export, tangent and state checks"
+    ],
+    "test_pipeline.py": [
+      "PASS rollback",
+      "PASS nested_builds",
+      "PASS drawing_cases",
+      "PASS curved_projection",
+      "PASS world_contacts",
+      "PASS acting"
+    ],
+    "test_live.py": [
+      "PASS live generation, unique collection, playback state and file reload",
+      "PASS mixed rigid/skin identity maximum error 1.1e-07 m over 5 frames",
+      "PASS mixed rigid/skin offset maximum error 3.04e-07 m over 5 frames",
+      "PASS mixed rigid/skin object maximum error 1.52e-07 m over 5 frames"
+    ],
+    "test_motion.py": [
+      "PASS moving mechanism {'origin': 1.7120130796843852e-07, 'axis': 0.0, 'link': 1.132880376175649e-07, 'rigidity': 1.1920928955078125e-07, 'limits': 0.0}",
+      "PASS planted ankle: 7.191432669230795e-07 foot matrix: 6.258487701416016e-07 sole: {'ok': True, 'max_slip': 4.354966333148218e-07, 'max_height_error': 4.172325134277344e-07, 'penetration': 4.023313522338867e-07, 'samples': 121}",
+      "PASS straight reach: 1.1055014724130278e-06 minimum adjacent quaternion dot: 0.9995717406272888",
+      "PASS projected inner and outer reach {'samples': 3, 'clamped': (2.0, 3.0), 'pole_fallback': (1.0, 2.0, 3.0), 'max_reach_error': 0.7999999523162842}",
+      "PASS pole reversal through full extension and scaled fold",
+      "PASS bad data and channel conflicts",
+      "PASS motion 5.3.1"
+    ],
+    "test_reduction.py": [
+      "PASS synchronized reduction, protected ancestors, quaternion safety and source isolation"
+    ],
+    "test_drapery.py": [
+      "DRAPERY {'ok': True, 'errors': [], 'failed': 0, 'samples': 1752, 'objects': 24, 'frames': 73, 'volume_ratio_min': 0.9638739334378776, 'volume_ratio_max': 1.0344414536721862} contact pairs 23 max stretch 2.25707882448953"
+    ],
+    "test_rig.py": [
+      "PASS skeleton",
+      "PASS weights",
+      "PASS batch_bind",
+      "PASS harmonic_weights",
+      "PASS twist_deformation",
+      "PASS twist_wrist_and_corrective",
+      "PASS mechanical",
+      "PASS mechanical_channels",
+      "PASS actions",
+      "PASS stored_key_times",
+      "PASS mirror_pose",
+      "PASS ik_and_bake",
+      "PASS examples.piper 73-frame bake error 5.364418029785156e-07",
+      "PASS examples.beacon 73-frame bake error 3.5762786865234375e-07",
+      "PASS examples.ember 73-frame bake error 2.086162567138672e-06",
+      "PASS Sleepy 35 contacts and 3052 clear pairs x 73 frames",
+      "PASS rig, skin and animation 5.3.1"
+    ],
+    "bench_rig.py": [
+      "BENCH_RIG {\"vertices\": 20000, \"bones\": 32, \"frames\": 600, \"repeat\": 3, \"version\": \"5.3.1\", \"median_ms\": {\"armature\": 3.097, \"distance\": 38.577, \"bind\": 172.854, \"skin_audit\": 59.84, \"auto_bind_including_distance\": 109.392, \"track\": 50.834, \"animation_audit\": 6.877, \"eval_10_frames\": 5.874}}"
+    ],
+    "test_stride.py": [
+      "PASS contact, clearance and framing {'ok': True, 'contacts': {'.L': {'samples': 167, 'max_slip_m': 1.2833179425797425e-06, 'max_height_error_m': 3.476488075193629e-07}, '.R': {'samples': 165, 'max_slip_m': 1.553227207296004e-06, 'max_height_error_m': 3.1479967788072827e-07}}, 'sampled_frames': 239, 'travel_m': 1.600000023841858, 'takeoff_clearance_m': 0.15600048005580902, 'penetration_m': 3.1479967788072827e-07, 'pairs_per_sample': 1039, 'intersections': 0, 'examples': [], 'camera_margin': 0.06115657091140747}",
+      "PASS Piper.Quickstep root travel 0.9000000357627869 full shot deviation 7.450580596923828e-09",
+      "PASS Piper.Skip root travel 0.699999988079071 full shot deviation 2.9802322387695312e-08",
+      "PASS original greeting mesh error 5.155457074579317e-07",
+      "PASS stride, Blender 5.3.1"
+    ],
+    "test_trot.py": [
+      "PASS contact anchors, swing, negative time and parameter bounds",
+      "PASS six independent legs incl. hocks, max error 1.9082797281243946e-07",
+      "PASS Ember.Trot support, clearance and framing {'ok': True, 'contacts': {'front_paw.L': {'samples': 115, 'max_slip_m': 2.602375843707705e-07, 'max_height_error_m': 1.7663836615611217e-07, 'peak_lift_m': 0.055000148713588715}, 'rear_paw.L': {'samples': 115, 'max_slip_m': 3.5762786865234375e-07, 'max_height_error_m': 1.408648557799097e-07, 'peak_lift_m': 0.04600008577108383}, 'front_paw.R': {'samples': 115, 'max_slip_m': 2.98395519848782e-07, 'max_height_error_m': 1.7699599652587494e-07, 'peak_lift_m': 0.05500015616416931}, 'rear_paw.R': {'samples': 115, 'max_slip_m': 3.604110077048972e-07, 'max_height_error_m': 1.4395590142157744e-07, 'peak_lift_m': 0.046000074595212936}}, 'sampled_frames': 193, 'min_support': 2, 'travel_m': 2.1600000858306885, 'penetration_m': 8.81857999956992e-08, 'max_length_error_m': 1.7267202920279168e-07, 'max_target_error_m': 2.4027400458748785e-07, 'flexion_deg': {'elbow': [31.438435258936156, 82.7102918674853], 'knee': [60.103171677065156, 107.45018643756612], 'hock': [74.8957836456145, 108.17350347067047]}, 'max_half_frame_deg': 8.332620801939312, 'loop_error_m': 4.76837158203125e-07, 'pairs_per_sample': 111, 'pelvis_joins': 386, 'intersections': 0, 'examples': [], 'camera_margin': 0.04859441518783569}",
+      "PASS original Ember.Listen mesh error 3.332000986233652e-08",
+      "PASS BLEND quarter-frame slip and height 5.5610944400541484e-05 0.00013807987852487713 lowest -0.00013807987852487713",
+      "PASS GLB quarter-frame slip and height 0.00021154848218429834 0.0004920604405924678 lowest -0.0004920604405924678",
+      "PASS trot, Blender 5.3.1"
+    ]
+  },
+  "assets": {
+    "piper": {
+      "asset": "piper",
+      "blender": "5.3.1",
+      "counts": {
+        "meshes": 124,
+        "vertices": 15350,
+        "triangles": 30204,
+        "bones": 30,
+        "max_influences": 2,
+        "max_sum_error": 2.9802322387695312e-08,
+        "rigid_parts": 0
+      },
+      "action": {
+        "ok": true,
+        "curves": 27,
+        "keys": 212,
+        "errors": []
+      },
+      "clip": "Piper.Greeting",
+      "frames": 73,
+      "fps": 24.0,
+      "max_position_error_m": 3.865167855110485e-06,
+      "max_uv_error": 2.9802322387695312e-08,
+      "position_tolerance_m": 2e-05,
+      "uv_tolerance": 2e-06,
+      "worst_part": "sole.L",
+      "worst_frame": 1,
+      "glb_vertices": 21196,
+      "vertex_samples": 1547308,
+      "rms_position_error_m": 7.763329183479123e-07,
+      "max_motion_m": 1.0813496112823486,
+      "khronos": {
+        "file": "piper.glb",
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 252,
+        "findings": []
+      },
+      "sha256": {
+        "piper.blend": "59d6e873e57bfe18f2eb6a6e7e83a21e5d69b63da316b3cf0c6df9cc829e3875",
+        "piper.glb": "194f482d005eba7c38807d98acef9979a3567ff1208d8ed5c373ab93480579e5",
+        "piper.json": "15e0ec7a30b4f6766a6d18725524e32b6954d78faaf1f1e59bd8e10f3d82153b"
+      }
+    },
+    "ember": {
+      "asset": "ember",
+      "blender": "5.3.1",
+      "counts": {
+        "meshes": 44,
+        "vertices": 6630,
+        "triangles": 13084,
+        "bones": 26,
+        "max_influences": 2,
+        "max_sum_error": 2.9802322387695312e-08,
+        "rigid_parts": 0
+      },
+      "action": {
+        "ok": true,
+        "curves": 27,
+        "keys": 156,
+        "errors": []
+      },
+      "clip": "Ember.Listen",
+      "frames": 73,
+      "fps": 24.0,
+      "max_position_error_m": 9.138433938460366e-07,
+      "max_uv_error": 2.9802322387695312e-08,
+      "position_tolerance_m": 2e-05,
+      "uv_tolerance": 2e-06,
+      "worst_part": "brush",
+      "worst_frame": 37,
+      "glb_vertices": 8375,
+      "vertex_samples": 611375,
+      "rms_position_error_m": 2.0021170530114558e-07,
+      "max_motion_m": 0.2545408308506012,
+      "khronos": {
+        "file": "ember.glb",
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 102,
+        "findings": []
+      },
+      "sha256": {
+        "ember.blend": "bec18bd90a6d96308f48699064c2a24bda8f8e63aab564d9d0173afc69113c9d",
+        "ember.glb": "59cd4d8a3c1b9a8d86ee4662b32c140fb06075ee7df2ebe25dc849a641f99374",
+        "ember.json": "547f83e13503d7120505b781e3240aa70d7d0d79f16bd1258f6c00205fcd4a73"
+      }
+    },
+    "beacon": {
+      "asset": "beacon",
+      "blender": "5.3.1",
+      "counts": {
+        "meshes": 66,
+        "vertices": 5166,
+        "triangles": 10100,
+        "bones": 5,
+        "max_influences": 0,
+        "max_sum_error": 0.0,
+        "rigid_parts": 66
+      },
+      "action": {
+        "ok": true,
+        "curves": 12,
+        "keys": 75,
+        "errors": []
+      },
+      "clip": "Beacon.Scan",
+      "frames": 73,
+      "fps": 24.0,
+      "max_position_error_m": 8.633676884528541e-07,
+      "max_uv_error": 2.9802322387695312e-08,
+      "position_tolerance_m": 2e-05,
+      "uv_tolerance": 2e-06,
+      "worst_part": "glass.ring1",
+      "worst_frame": 54,
+      "glb_vertices": 9045,
+      "vertex_samples": 660285,
+      "rms_position_error_m": 2.947935008683611e-07,
+      "max_motion_m": 0.3653402626514435,
+      "khronos": {
+        "file": "beacon.glb",
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 133,
+        "findings": []
+      },
+      "sha256": {
+        "beacon.blend": "d4dbf1dc99a220635b3969c5c93ecd9c41ef89e6c92a8431e96c3189531bb66e",
+        "beacon.glb": "d6822e344fd68e1cf921b3bc7835a7223f3d1bacccf9f2af1b0f833002469baf",
+        "beacon.json": "ac896762e20e7c7d97562ef181c2bfa8003829b578db8e18990a24a77f81589e"
+      }
+    },
+    "sleepy": {
+      "asset": "sleepy",
+      "blender": "5.3.1",
+      "counts": {
+        "meshes": 528,
+        "vertices": 83108,
+        "triangles": 164120,
+        "bones": 39,
+        "max_influences": 2,
+        "max_sum_error": 2.9802322387695312e-08,
+        "rigid_parts": 0
+      },
+      "action": {
+        "ok": true,
+        "curves": 42,
+        "keys": 210,
+        "errors": []
+      },
+      "clip": "Sleepy.Drift",
+      "frames": 73,
+      "fps": 24.0,
+      "max_position_error_m": 1.0150305342904176e-06,
+      "max_uv_error": 2.9802322387695312e-08,
+      "position_tolerance_m": 2e-05,
+      "uv_tolerance": 2e-06,
+      "worst_part": "tool.carving.nostril.ridge.back",
+      "worst_frame": 17,
+      "glb_vertices": 129060,
+      "vertex_samples": 9421380,
+      "rms_position_error_m": 2.590079405850612e-07,
+      "max_motion_m": 0.11528295278549194,
+      "khronos": {
+        "file": "sleepy.glb",
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 1130,
+        "findings": []
+      },
+      "sha256": {
+        "sleepy.blend": "e10184c949a8f8d03b0c0d08549e5f876b270976c1684e53e84d28e126582a2c",
+        "sleepy.glb": "22926ff4629cbe595f18f9b0d6211b5d8e1e67a22ae903f7df819300d3ea1318",
+        "sleepy.json": "a26f6aa0511618b80697fcdc544362712d4321fdad304003860efa7542222493"
+      }
+    },
+    "stride": {
+      "asset": "stride",
+      "blender": "5.3.1",
+      "counts": {
+        "meshes": 124,
+        "vertices": 15350,
+        "triangles": 30204,
+        "bones": 36,
+        "max_influences": 2,
+        "max_sum_error": 2.9802322387695312e-08,
+        "rigid_parts": 0
+      },
+      "action": {
+        "ok": true,
+        "curves": 90,
+        "keys": 13656,
+        "errors": []
+      },
+      "clip": "Piper.Stride",
+      "frames": 120,
+      "fps": 24.0,
+      "max_position_error_m": 1.4788026419410016e-05,
+      "max_uv_error": 2.9802322387695312e-08,
+      "position_tolerance_m": 2e-05,
+      "uv_tolerance": 2e-06,
+      "worst_part": "sole.R",
+      "worst_frame": 73,
+      "glb_vertices": 21196,
+      "vertex_samples": 2543520,
+      "rms_position_error_m": 1.987198044812023e-06,
+      "max_motion_m": 1.8391693830490112,
+      "khronos": {
+        "file": "stride.glb",
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 252,
+        "findings": []
+      },
+      "sha256": {
+        "stride.blend": "657d877788d30bceda373217b9f7a36ab9e224bc83b325a0b566704ff5a3d03b",
+        "stride.glb": "9537beb3e3dc55adf4645f493f01fbd78e7600602feaad482e959c3d9ebb1f52",
+        "stride.json": "838e7756aa2db5c34ea9e1f2e6d83737238f9fd5c9e1650723147d9435b73334"
+      }
+    },
+    "trot": {
+      "asset": "trot",
+      "blender": "5.3.1",
+      "counts": {
+        "meshes": 44,
+        "vertices": 6630,
+        "triangles": 13084,
+        "bones": 26,
+        "max_influences": 3,
+        "max_sum_error": 2.9802322387695312e-08,
+        "rigid_parts": 0
+      },
+      "action": {
+        "ok": true,
+        "curves": 92,
+        "keys": 14300,
+        "errors": []
+      },
+      "clip": "Ember.Trot",
+      "frames": 97,
+      "fps": 24.0,
+      "max_position_error_m": 1.2762911865138449e-06,
+      "max_uv_error": 2.9802322387695312e-08,
+      "position_tolerance_m": 2e-05,
+      "uv_tolerance": 2e-06,
+      "worst_part": "flag.R",
+      "worst_frame": 38,
+      "glb_vertices": 8375,
+      "vertex_samples": 812375,
+      "rms_position_error_m": 5.157225102825905e-07,
+      "max_motion_m": 2.3193888664245605,
+      "khronos": {
+        "file": "trot.glb",
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 102,
+        "findings": []
+      },
+      "sha256": {
+        "trot.blend": "bb8ea8356e37773c53b8664a0c67c401bc0291b404ab5de8e5ff7d9410e51141",
+        "trot.glb": "ddbaf06b528aefc8953197f579904e7fae14ccc9f7cc82f24a4055bcb003ad87",
+        "trot.json": "e4d208e67f2a747e4268e8b6c6d63ecde5a5bae483b706b4bdd04016d276819c"
+      }
+    }
+  },
+  "edit": {
+    "world": {
+      "vertex_samples": 3668650,
+      "frames": 239,
+      "worst_part": "feather0",
+      "worst_frame": 75.5,
+      "max_position_error_m": 0.0014526213554659129,
+      "rms_position_error_m": 0.00014641401967919757
+    },
+    "action": {
+      "ok": true,
+      "curves": 90,
+      "keys": 8624,
+      "errors": []
+    },
+    "motion": {
+      "ok": true,
+      "contacts": {
+        ".L": {
+          "samples": 167,
+          "max_slip_m": 1.2833179425797425e-06,
+          "max_height_error_m": 3.476488075193629e-07
+        },
+        ".R": {
+          "samples": 165,
+          "max_slip_m": 1.553227207296004e-06,
+          "max_height_error_m": 3.1479967788072827e-07
+        }
+      },
+      "sampled_frames": 239,
+      "travel_m": 1.600000023841858,
+      "takeoff_clearance_m": 0.1560010015964508,
+      "penetration_m": 3.1479967788072827e-07,
+      "pairs_per_sample": 1039,
+      "intersections": 0,
+      "examples": [],
+      "camera_margin": 0.06115332245826721
+    },
+    "deformation": {
+      "ok": true,
+      "errors": [],
+      "failed": 0,
+      "samples": 1320,
+      "objects": 11,
+      "frames": 120,
+      "volume_ratio_min": 0.9465684697628775,
+      "volume_ratio_max": 1.0215293129492677
+    },
+    "sha256": {
+      "stride-edit.blend": "6214549f34ff1e37925f5750703d79875dddadca69686d68e8f2d2c2d74d3e34",
+      "stride-edit.json": "090f352dbce2ff9f4197147dbf2c2e11cc38b22b4c96ccca15f5c2598b5feb5a"
+    }
+  },
+  "compact": {
+    "buffers": {
+      "meshes": [
+        528,
+        1
+      ],
+      "primitives": [
+        565,
+        21
+      ],
+      "materials": [
+        340,
+        17
+      ],
+      "bytes": [
+        10606168,
+        9985132
+      ],
+      "vertices": 129060,
+      "triangles": 164120,
+      "bones": 39,
+      "channels": 117,
+      "patina_vertices": 1662,
+      "transparent_primitives": 1,
+      "max_corner_error": {
+        "uv": 0.0,
+        "position": 0.0,
+        "normal": 0.0,
+        "tangent": 0.0,
+        "linear_rgba": 0.0,
+        "joint": 0.0,
+        "weight": 0.0,
+        "material": 0.0
+      }
+    },
+    "motion": {
+      "frames": 73,
+      "original_vertices": 83108,
+      "imported_vertices": 129060,
+      "vertex_samples": 9421380,
+      "max_position_error_m": 1.0150305250839235e-06,
+      "worst_frame": 17,
+      "rms_position_error_m": 2.5900797867159285e-07,
+      "max_motion_m": 0.11528295278549194,
+      "max_uv_error": 2.9802322387695312e-08
+    },
+    "import": {
+      "original": {
+        "seconds": [
+          1.6965512999959174,
+          1.748617599994759,
+          1.731002599997737
+        ],
+        "median_s": 1.731002599997737
+      },
+      "compact": {
+        "seconds": [
+          0.5646650000053342,
+          0.5783196999982465,
+          0.5709456999975373
+        ],
+        "median_s": 0.5709456999975373
+      }
+    },
+    "khronos": {
+      "file": "sleepy.compact.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 42,
+      "findings": []
+    },
+    "sha256": {
+      "sleepy.blend": "e10184c949a8f8d03b0c0d08549e5f876b270976c1684e53e84d28e126582a2c",
+      "sleepy.glb": "22926ff4629cbe595f18f9b0d6211b5d8e1e67a22ae903f7df819300d3ea1318",
+      "sleepy.compact.glb": "8304610462afe9f3e702495d5e12c3d84a8cc1c7c464b8d8584422cb4d2407f0"
+    }
+  }
+}

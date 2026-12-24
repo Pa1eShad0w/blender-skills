@@ -1,0 +1,134 @@
+{
+  "blender": "5.3.1",
+  "fps": 24,
+  "frames": 97,
+  "active": "Ember.Trot",
+  "assets": {
+    "trot": {
+      "ok": true,
+      "errors": [],
+      "counts": {
+        "meshes": 44,
+        "vertices": 6630,
+        "triangles": 13084,
+        "bones": 26,
+        "max_influences": 3,
+        "max_sum_error": 2.9802322387695312e-08,
+        "rigid_parts": 0
+      },
+      "atlas": {
+        "ok": true,
+        "errors": [],
+        "objects": 44,
+        "islands": 118,
+        "triangles": 13084,
+        "out_of_bounds": 0,
+        "degenerate": 0,
+        "flipped": 0,
+        "overlaps": [],
+        "coverage": 0.6034991418179458,
+        "texels_per_unit_median": 652.5936444210922,
+        "stretch_p95": 1.7323898811585825,
+        "stretch_max": 3.0705808478583236
+      },
+      "actions": {
+        "Ember.Listen": {
+          "ok": true,
+          "curves": 92,
+          "keys": 221,
+          "errors": [],
+          "frames": 73
+        },
+        "Ember.Trot": {
+          "ok": true,
+          "curves": 92,
+          "keys": 14300,
+          "errors": [],
+          "frames": 97
+        }
+      },
+      "skeleton": {
+        "ok": true,
+        "errors": [],
+        "bones": 26,
+        "deform": 25,
+        "controls": 1,
+        "constraints": 0,
+        "drivers": 0,
+        "max_ik_error": 0.0
+      },
+      "deformation": {
+        "ok": true,
+        "errors": [],
+        "failed": 0,
+        "samples": 965,
+        "objects": 5,
+        "frames": 193,
+        "volume_ratio_min": 0.9317653458850188,
+        "volume_ratio_max": 1.0055072661425704
+      },
+      "motion": {
+        "ok": true,
+        "contacts": {
+          "front_paw.L": {
+            "samples": 115,
+            "max_slip_m": 2.602375843707705e-07,
+            "max_height_error_m": 1.7663836615611217e-07,
+            "peak_lift_m": 0.055000148713588715
+          },
+          "rear_paw.L": {
+            "samples": 115,
+            "max_slip_m": 3.5762786865234375e-07,
+            "max_height_error_m": 1.408648557799097e-07,
+            "peak_lift_m": 0.04600008577108383
+          },
+          "front_paw.R": {
+            "samples": 115,
+            "max_slip_m": 2.98395519848782e-07,
+            "max_height_error_m": 1.7699599652587494e-07,
+            "peak_lift_m": 0.05500015616416931
+          },
+          "rear_paw.R": {
+            "samples": 115,
+            "max_slip_m": 3.604110077048972e-07,
+            "max_height_error_m": 1.4395590142157744e-07,
+            "peak_lift_m": 0.046000074595212936
+          }
+        },
+        "sampled_frames": 193,
+        "min_support": 2,
+        "travel_m": 2.1600000858306885,
+        "penetration_m": 8.81857999956992e-08,
+        "max_length_error_m": 1.7267202920279168e-07,
+        "max_target_error_m": 2.4027400458748785e-07,
+        "flexion_deg": {
+          "elbow": [
+            31.438435258936156,
+            82.7102918674853
+          ],
+          "knee": [
+            60.103171677065156,
+            107.45018643756612
+          ],
+          "hock": [
+            74.8957836456145,
+            108.17350347067047
+          ]
+        },
+        "max_half_frame_deg": 8.332620801939312,
+        "loop_error_m": 4.76837158203125e-07,
+        "pairs_per_sample": 111,
+        "pelvis_joins": 386,
+        "intersections": 0,
+        "examples": [],
+        "camera_margin": 0.04859441518783569
+      },
+      "glb": {
+        "meshes": 44,
+        "skins": 1,
+        "animations": 1,
+        "materials": 12
+      }
+    }
+  }
+}

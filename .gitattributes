@@ -3,5 +3,6 @@
 *.glb binary
 *.mp4 binary
 *.png binary
-build/*.json -text
-build/*.svg -text
+# Retain the exact checksummed exports, including the generator's line endings.
+build/*.json -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+build/*.svg -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
