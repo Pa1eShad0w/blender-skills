@@ -1,0 +1,11 @@
+target-version = "py311"
+line-length = 108
+extend-exclude = ["work", "build"]
+
+[lint]
+extend-select = ["B007", "B023"]
+
+# Blender executes each entry point with -P, outside the package search path.
+[lint.per-file-ignores]
+"tools/*.py" = ["E402"]
+"tests/*.py" = ["E402"]

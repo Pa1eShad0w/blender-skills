@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender 建模与动画原语"
+  short_description: "构建可编辑角色、四足与机械的几何、UV、绑定、镜头动作和材质"
+  default_prompt: "使用 $blender-skills 生成一套可编辑的 Blender 资产，验证 UV、蒙皮、关键姿势和导出结果。"

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:; img-src 'self' file: data:">
+<title>角色与动作 · Blender 样片集</title>
+<style>
+:root{--paper:#ebeBdb;--ink:#2f4c4b;--quiet:#586965;--fire:#ae4824;--hair:#304b4b48;--gold:#d8a340;--serif:Georgia,"Times New Roman","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+button,a{font:inherit;color:inherit;cursor:pointer}
+button{padding:0;background:none;border:none}
+a{text-decoration-thickness:1px;text-underline-offset:5px}
+:focus-visible{outline:3px solid var(--fire);outline-offset:4px}
+button:hover,a:hover{color:var(--fire)}
+button:disabled{opacity:.4;cursor:default}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.frame{max-width:1580px;margin:auto;padding:0 clamp(22px,4.3vw,78px)}
+header,footer,nav,.brand,.meta,.strip,.controls,.source,.step,.mark{display:flex;align-items:center}
+header{min-height:88px;gap:30px;justify-content:space-between;border-bottom:2px solid var(--ink)}
+.brand{gap:11px;flex-shrink:0;font-size:21px;font-weight:800;letter-spacing:.04em}
+.brand svg{color:var(--gold);fill:currentColor;stroke:var(--ink);stroke-width:.42;transform:rotate(-7deg)}
+nav{align-self:stretch;gap:clamp(12px,2vw,36px)}
+nav button{height:100%;position:relative;font-weight:650;white-space:nowrap;font-size:15px;letter-spacing:.05em}
+nav b{font-family:Georgia,serif;font-size:14px;font-style:italic;font-weight:normal;margin-right:7px}
+nav button[aria-pressed=true]{color:var(--fire)}
+nav button[aria-pressed=true]:after{content:"";position:absolute;bottom:-2px;width:100%;height:4px;background:currentColor;left:0}
+main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(310px,1fr);align-items:center;gap:clamp(48px,6vw,106px);padding:clamp(24px,3vh,52px) 0 30px}
+.stage{min-width:0}
+.media{position:relative;overflow:hidden;height:clamp(510px,calc(100svh - 262px),905px);background:var(--paper);cursor:pointer;isolation:isolate}
+.media:fullscreen{height:100vh;width:100vw;background:var(--paper)}
+video{width:100%;height:100%;object-fit:contain;display:block}
+.corner{position:absolute;pointer-events:none;inset:0}
+.corner i{display:block;position:absolute;width:15px;height:15px;border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.corner i:nth-child(2){right:0;transform:rotate(90deg)}
+.corner i:nth-child(3){right:0;bottom:0;transform:rotate(180deg)}
+.corner i:nth-child(4){bottom:0;transform:rotate(270deg)}
+#err{position:absolute;bottom:25px;left:5%;right:5%;text-align:center;padding:16px;background:#f7f5e8e8;color:var(--fire)}
+.controls{height:56px;gap:14px;margin-top:9px}
+.step{align-items:center;gap:8px}
+.step button,.square{width:28px;height:38px;display:grid;place-items:center;flex:none}
+#play{width:38px;background:var(--ink);color:var(--paper);border-radius:50%}
+#play:hover{background:var(--fire)}
+#seek{accent-color:var(--fire);min-width:45px;width:100%;cursor:pointer;height:24px;background:transparent;appearance:none;margin:0}
+#seek::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--fire) 0 var(--done,0%),var(--hair) var(--done,0%) 100%);height:3px}
+#seek::-webkit-slider-thumb{appearance:none;background:var(--fire);width:13px;height:13px;margin-top:-5px;border-radius:50%}
+#seek::-moz-range-track{background:var(--hair);height:3px}
+#seek::-moz-range-progress,#seek::-moz-range-thumb{background:var(--fire)}
+#counter{font:14px Consolas,monospace;white-space:nowrap}
+#speed{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:43px;font-size:14px}
+aside{max-width:475px;min-width:0;padding:8px 0 20px}
+.meta{gap:12px;text-transform:uppercase;font:650 12px "Segoe UI",sans-serif;letter-spacing:.14em}
+.meta .line{height:1px;background:var(--hair);flex:1}
+#ordinal{font:italic 24px var(--serif);color:var(--fire)}
+h1{font:italic bold clamp(62px,6.6vw,110px)/1.05 var(--serif);letter-spacing:-.06em;margin:18px 0 10px}
+h2{font-size:21px;line-height:1.45;letter-spacing:.08em;margin:0 0 12px}
+p{font-size:15px;line-height:1.95;margin:0;color:var(--quiet)}
+#story{min-height:5.85em}
+h3{font-weight:600;font-size:13px;letter-spacing:.12em;margin:0 0 10px;color:var(--quiet)}
+section{padding-top:19px;margin-top:20px;border-top:1px solid var(--hair)}
+.strip{flex-wrap:wrap;gap:10px 18px}
+.mark{font-size:14px;gap:6px;min-height:30px;text-decoration-color:var(--hair)}
+.mark span{font:italic 15px var(--serif);color:var(--fire)}
+.mark:hover{text-decoration:underline;text-underline-offset:5px}
+#stat{font-size:13px;line-height:1.7;font-variant-numeric:tabular-nums}
+.source{gap:16px 17px;flex-wrap:wrap;margin-top:16px;font-size:14px;font-weight:600}
+.source a:first-child{text-decoration:none;padding:10px 16px;background:var(--ink);color:var(--paper)}
+.source a:first-child:hover{background:var(--fire)}
+footer{border-top:1px solid var(--ink);justify-content:space-between;min-height:53px;gap:10px 25px;font:12px/1.8 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.035em;color:var(--quiet);flex-wrap:wrap}
+footer div{display:flex;flex-wrap:wrap;gap:0 19px}
+footer a{text-underline-offset:3px}
+@media(min-width:900px) and (max-height:780px){
+header{min-height:66px}main{padding:18px 0 8px;gap:5vw}.media{height:max(440px,calc(100svh - 217px))}
+h1{font-size:74px;margin-top:13px}h2{margin-bottom:8px}#story{min-height:0}section{margin-top:14px;padding-top:14px}
+}
+@media(max-width:899px){
+.frame{max-width:740px}header{gap:8px;align-items:stretch;flex-direction:column;padding-top:17px}
+.brand{font-size:18px}nav{height:45px;justify-content:space-between;gap:5px}nav button{font-size:14px}
+main{display:block;padding:20px 0 28px}.media{height:clamp(375px,62svh,700px)}
+.stage[data-format=wide] .media{height:auto;aspect-ratio:16/9}
+.stage[data-format=square] .media{height:auto;aspect-ratio:1}
+.controls{height:48px;gap:11px}aside{max-width:none;padding:15px 0 0}
+h1{font-size:57px;margin:6px 0}h2{font-size:18px}p{font-size:14px}#story{min-height:0}
+footer{padding:14px 0 20px}#ordinal{font-size:20px}
+}
+@media(max-width:525px){
+.frame{padding:0 16px}nav b{display:none}.controls{gap:7px}.step{gap:3px}
+#counter{font-size:11px}.step button,.square{width:23px}#play{width:33px;height:33px}#speed{min-width:32px;font-size:12px}
+footer{font-size:11px;gap:5px}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+<header>
+<div class="brand">
+<svg aria-hidden="true" width="29" height="29" viewBox="0 0 30 30"><path d="M15 1 19.35 10 29 11.25 22 18.3 23.6 28 15 23.3 6.4 28 8 18.3 1 11.25 10.65 10Z"/></svg>
+角色与动作</div>
+<nav aria-label="选择样片">
+<button data-id="0"><b>01</b>酣眠</button><button data-id="1"><b>02</b>转台</button>
+<button data-id="2"><b>03</b>跳步</button><button data-id="3"><b>04</b>小跑</button>
+<button data-id="4"><b>05</b>合演</button>
+</nav>
+</header>
+<main>
+<div class="stage" id="stage">
+<div class="media" id="media">
+<video id="clip" preload="metadata" muted playsinline loop controls poster="build/sleepy.png" src="build/sleepy.mp4"></video>
+<div class="corner" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<p id="err" hidden>暂时无法播放。请解压完整工程，在浏览器中打开本页，或用下方的下载按钮另存视频。</p>
+</div>
+<div class="controls" role="group" aria-label="播放控制">
+<div class="step">
+<button id="prev" title="上一帧（←）" aria-label="上一帧"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z"/></svg></button>
+<button id="play" title="播放或暂停（空格）" aria-label="播放"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path id="symbol" fill="currentColor" d="M6 4 20 12 6 20Z"/></svg></button>
+<button id="next" title="下一帧（→）" aria-label="下一帧"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M19 5v14M5 5 16 12 5 19Z"/></svg></button>
+</div>
+<input type="range" min="1" max="144" value="1" step="1" id="seek" aria-label="画面帧号">
+<output id="counter" for="seek">001 / 144</output>
+<button id="speed" title="切换播放速度" aria-label="切换播放速度">1×</button>
+<a class="square" id="clip-link" download title="下载 MP4" aria-label="下载 MP4"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<button id="expand" title="切换全屏" aria-label="全屏"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</div>
+<noscript>本地交互需要 JavaScript。也可直接在 build 目录中查看所有样片。</noscript>
+</div>
+<aside aria-live="polite">
+<div class="meta"><span id="ordinal">01</span><span class="line"></span><span id="spec">6 SEC · 24 FPS</span></div>
+<h1 id="title">Sleepy</h1>
+<h2 id="subtitle">帽檐上的小骑手</h2>
+<p id="story"></p>
+<section>
+<h3>跳到这一帧</h3>
+<div id="marks" class="strip"></div>
+</section>
+<section>
+<h3>工程与素材</h3>
+<p id="stat"></p>
+<div id="links" class="source"></div>
+</section>
+</aside>
+</main>
+<footer><div><span>BLENDER 5.3.1</span><span>空格播放　← → 逐帧</span></div><div><a href="README.md">使用说明</a><a href="docs/research.md">技术调研</a><a href="docs/validation.md">验收记录</a></div></footer>
+</div>
+<script>
+"use strict";
+const shared = [["工程 .blend","build/sleepy.blend"],["合批 GLB","build/sleepy.compact.glb"],["UV 图集","build/sleepy.uv.svg"]];
+const shots = [
+  {file:"sleepy", name:"Sleepy", label:"帽檐上的小骑手", n:144, format:"portrait",
+   text:"胸口轻轻起伏，鼻尖的泡泡跟着收缩。留意肩上的龙头杖和握杆的手，机械爪与披风在不同帧跟上呼吸。镜头左右摆动，动作循环两次。",
+   stat:"528 件网格 · 39 根骨骼 · 210 个关键点", marks:[[1,"正面"],[22,"收缩"],[42,"鼓起"],[73,"回正"]],
+   links:[...shared,["实渲 PNG","build/sleepy.png"],["生成程序","examples/sleepy.py"]]},
+  {file:"sleepy-turntable", name:"Sleepy", label:"从帽扣到披风背面", n:216, format:"portrait",
+   text:"镜头绕角色一周。侧面可以看清鼠骑手的坐姿、手指与握柄的关系。转到背面，帽扣、发束和口袋是根据正面构图补全的设计。",
+   stat:"164,120 个三角形 · 4K 图集 · 1,683 个 UV 岛", marks:[[1,"正面"],[69,"左侧"],[109,"背面"],[149,"右侧"]],
+   links:[...shared,["背面定帧","build/sleepy-back.png"],["分件 GLB","build/sleepy.glb"]]},
+  {file:"stride", name:"Piper", label:"快走、起跳与挥手", n:120, format:"square",
+   text:"先看每次重心交替时的支撑脚，再观察跳到最高点时的帽羽和发束。减键工程单独保留了完整动作，可在动作编辑器里切换对照。",
+   stat:"36 根骨骼 · 前进 1.60 米 · 离地 15.6 厘米", marks:[[17,"迈步"],[64,"蓄力"],[71,"腾空"],[75,"落地"],[81,"挥手"]],
+   links:[["工程 .blend","build/stride.blend"],["减键工程","build/stride-edit.blend"],["GLB","build/stride.glb"],["动作拆解","docs/stride.md"]]},
+  {file:"trot", name:"Ember", label:"对角小跑与回望", n:96, format:"wide",
+   text:"左前掌和右后掌成对支撑，八帧后换到另一对。脚掌落稳时，后腿的跖骨仍能转动。中途回望，尾巴从根部向尖端依次摆动。",
+   stat:"26 根骨骼 · 6 个周期 · 前进 2.16 米", marks:[[1,"起点"],[9,"换足"],[43,"回望"],[89,"收尾"]],
+   links:[["工程 .blend","build/trot.blend"],["GLB","build/trot.glb"],["UV 图集","build/ember.uv.svg"],["步态原语","docs/gait.md"]]},
+  {file:"team", name:"Trio", label:"双足、四足与机械", n:72, format:"wide",
+   text:"同一盏主灯下，观察衣料、毛发色块和金属的反光差异。右侧的机械臂采用刚性骨父级，外壳沿五个受限转轴运动。三套资产各有独立图集。",
+   stat:"3 套骨架 · 234 件网格 · 5 个机械转轴", marks:[[1,"开场"],[25,"招手"],[49,"回落"],[72,"循环"]],
+   links:[["合照 .blend","build/team.blend"],["双足","build/piper.blend"],["四足","build/ember.blend"],["机械","build/beacon.blend"]]}
+];
+const get = id => document.getElementById(id);
+const clip = get("clip"), seek = get("seek"), media = get("media"), controls = document.querySelectorAll("nav button");
+const pad = (x,n=3) => String(x).padStart(n,"0");
+let shot, frame = 1, rate = 1, raf = 0, deferred = null;
+clip.controls = false;
+function display(f) {
+  frame = Math.max(1,Math.min(shot.n,f));
+  seek.value = frame;
+  seek.style.setProperty("--done", 100*(frame-1)/(shot.n-1)+"%");
+  get("counter").value = pad(frame)+" / "+pad(shot.n);
+}
+function jump(f) {
+  clip.pause();
+  display(f);
+  if (clip.readyState < 1) { deferred = frame; return; }
+  deferred = null;
+  clip.currentTime = (frame-1+.3)/24;
+}
+function sync() {
+  const playing = !clip.paused;
+  get("symbol").setAttribute("d",playing ? "M5 4h4v16H5ZM15 4h4v16h-4Z" : "M6 4 20 12 6 20Z");
+  get("play").setAttribute("aria-label",playing ? "暂停" : "播放");
+  cancelAnimationFrame(raf);
+  if (playing) paint();
+}
+function paint() {
+  if (clip.paused) return;
+  display(1+Math.floor(clip.currentTime*24));
+  raf = requestAnimationFrame(paint);
+}
+async function play() {
+  if (!clip.paused) return clip.pause();
+  try { await clip.play(); } catch(e) { if (e.name !== "AbortError") get("err").hidden=false; }
+}
+function load(i) {
+  clip.pause();
+  shot=shots[i];
+  deferred=null;
+  get("err").hidden=true;
+  get("stage").dataset.format=shot.format;
+  const src="build/"+shot.file+".mp4";
+  if(i===0) clip.poster="build/sleepy.png";
+  else clip.removeAttribute("poster");
+  clip.preload="auto";
+  get("clip-link").href=src;
+  clip.setAttribute("aria-label",shot.name+" · "+shot.label);
+  clip.src=src;
+  clip.playbackRate=rate;
+  seek.max=shot.n;
+  display(1);
+  sync();
+  controls.forEach((b,k)=>b.setAttribute("aria-pressed",k===i?"true":"false"));
+  get("ordinal").textContent=pad(i+1,2);
+  get("title").textContent=shot.name;
+  get("subtitle").textContent=shot.label;
+  get("spec").textContent=shot.n/24+" SEC · 24 FPS";
+  get("story").textContent=shot.text;
+  get("stat").textContent=shot.stat;
+  get("marks").replaceChildren(...shot.marks.map(([f,label])=>{
+    const b=document.createElement("button"), num=document.createElement("span");
+    num.textContent=pad(f);
+    b.append(num,label); b.className="mark"; b.onclick=()=>jump(f);
+    return b;
+  }));
+  get("links").replaceChildren(...shot.links.map(([label,href])=>{
+    const a=document.createElement("a");
+    a.href=href; a.textContent=label;
+    if (/\.(blend|glb)$/.test(href)) a.download=href.split("/").pop();
+    else { a.target="_blank"; a.rel="noopener"; }
+    return a;
+  }));
+}
+clip.onloadedmetadata=()=>{ clip.playbackRate=rate; if (deferred!==null) jump(deferred); };
+clip.onplay=clip.onpause=sync;
+clip.onerror=()=>{get("err").hidden=false;};
+get("play").onclick=play;
+clip.onclick=play;
+seek.oninput=()=>jump(Number(seek.value));
+get("prev").onclick=()=>jump(frame-1);
+get("next").onclick=()=>jump(frame+1);
+get("speed").onclick=()=>{
+  rate=rate===1 ? 0.5 : rate===0.5 ? 0.25 : 1;
+  clip.playbackRate=rate;
+  get("speed").textContent=rate+"×";
+};
+const full = get("expand");
+if (!document.fullscreenEnabled) full.hidden=true;
+full.onclick=()=>document.fullscreenElement ? document.exitFullscreen() : media.requestFullscreen();
+controls.forEach((b,i)=>b.onclick=()=>load(i));
+document.addEventListener("keydown",e=>{
+  if (e.altKey||e.metaKey||e.ctrlKey) return;
+  if (e.code==="Space" && !["BUTTON","A"].includes(e.target.tagName)) {e.preventDefault();play();}
+  else if (e.key==="ArrowLeft"||e.key==="ArrowRight") {
+    e.preventDefault(); jump(frame+(e.key==="ArrowLeft"?-1:1));
+  }
+});
+load(0);
+</script>
+</body>
+</html>

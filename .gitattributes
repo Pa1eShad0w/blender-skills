@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.blend binary
+*.glb binary
+*.mp4 binary
+*.png binary
+build/*.json -text
+build/*.svg -text

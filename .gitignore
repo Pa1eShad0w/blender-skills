@@ -1,0 +1,23 @@
+__pycache__/
+*.py[co]
+work/
+# Ship only the named sample series. Render sequences and experiments stay local.
+build/*
+!build/beacon.*
+!build/ember.*
+!build/piper.*
+!build/sleepy.*
+!build/sleepy-side.png
+!build/sleepy-back.png
+!build/sleepy-turntable.mp4
+!build/stride.*
+!build/stride-edit.*
+!build/team.*
+!build/trot.*
+!build/silhouette.json
+!build/validation.json
+*.blend[0-9]*
+build-local/
+.venv/
+.pytest_cache/
+.ruff_cache/
